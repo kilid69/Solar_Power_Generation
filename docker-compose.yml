@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # 1. The Database
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: solar_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. The Predictor API
+  api:
+    build: ./api
+    container_name: solar-power-api
+    ports:
+      - "8000:8000"
+    environment:
+      # This tells your Predictor class where the model folder is inside the container
+      - MLFLOW_TRACKING_URI=file:///app/model_artifacts
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # 3. The Dashboard (Data & Visualization)
+  dashboard:
+    build: ./dashboard
+    container_name: solar-power-dashboard
+    ports:
+      - "8050:8050"
+    depends_on:
+      - api
+      - db # Wait for DB to start
+    environment:
+      - API_URL=http://api:8000
+      # Dashboard needs to read the data to show charts!
+      - DATABASE_URL=postgresql://myuser:mypassword@db:5432/solar_db
+    volumes:
+      - ./dashboard:/app/app  # Useful for development
+
+volumes:
+  postgres_data:

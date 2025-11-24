@@ -1,0 +1,293 @@
+/* Base styling */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ebeded;
+}
+
+/* Sidebar styling */
+.sidebar {
+    position: fixed;
+    display:flex;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 4rem;
+    background-color: #1e467d;
+    color: white;
+    transition: width 0.3s;
+    overflow-x: hidden;
+    z-index: 1000;
+    box-shadow: 4px 2px 4px 1px rgb(185, 185, 185);
+}
+
+.sidebar.expanded {
+    width: 16rem;
+}
+
+/* Toggle button */
+.toggle-button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Sidebar content */
+#sidebar-content {
+    display: none;
+    padding: 10px 15px 20px 15px;
+}
+
+/* Spacer div to push content */
+#sidebar-content > div {
+    flex-grow: 1; /* Push feedback button to the bottom */
+}
+
+#sidebar-close {
+    display:flex;
+    flex-direction: column;
+    height:100%;
+}
+
+#sidebar-close > div {
+    flex-grow: 1;
+}
+
+#img-feedback {
+    margin-top: auto; /* Ensure it stays at the bottom */
+    cursor:pointer;
+}
+
+/* Feedback button styles */
+#feedback-button {
+    margin-top: auto; /* Ensure it stays at the bottom */
+    cursor:pointer;
+    color:white;
+}
+
+.sidebar.expanded #sidebar-content {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.sidebar.expanded #sidebar-content #sidebar-title {
+    margin-top: 1px;
+}
+
+/* Links inside sidebar */
+.sidebar a.link {
+    color: white;
+    text-decoration: none;
+    display: block;
+    margin: 10px 0;
+}
+
+.sidebar a.link:hover {
+    text-decoration: underline;
+}
+
+/* Main content styling */
+#page-content {
+    margin-left: 2rem;
+    padding: 20px;
+    transition: margin-left 0.3s;
+}
+
+.page-content {
+    margin-left: 2rem;
+    /* change this padding if you want the contents to be closer to the borders */
+    padding: 10px;
+    transition: margin-left 0.3s;
+}
+
+.sidebar.expanded ~ #page-content {
+    margin-left: 14rem;
+}
+
+.btn-container-feedback-close {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    height: 30px;
+  }
+  
+  .btn-feedback-close {
+    padding: 0 15px;
+    font-weight: normal;
+    float: right;
+    height: 100%;
+    border: none;
+    background-color: transparent;
+    color: black;
+  }
+  
+  .btn-feedback-close:hover {
+    border:solid;
+    border-radius: 15px;
+    border-color:#91dfd2;
+    color: #91dfd2;
+  }
+
+
+/* input paramas box */
+.card-input-params {
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    height: 100%;
+    padding: 20px;
+    width: 100%;
+}
+
+.space-input-params {
+    height:15px;
+    padding:5px;
+}
+
+.card-graph {
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+    align-content: center;
+    padding: 5px;
+}
+
+.graph {
+    height: 400px;
+    width: 100%;
+    background-color: transparent;
+}
+
+
+/* tabs */
+/* Tabs container */
+.tabs-container {
+    border-radius: 5px;
+    background-color:white;
+    display: flex;
+    flex-direction: row;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+    width: 100%;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* Tab item */
+.tab-item {
+    flex:1;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #1e467d;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-item:hover {
+    color: #ffffff;
+    background-color: #1e467d;
+    border-radius: 2px;
+}
+
+/* Active tab item */
+.tab-item.active {
+    color: #ffffff;
+    background-color: #1e467d; /* Primary color for active tab */
+    border-radius: 5px;
+    border-bottom: 5px solid #1e467d;
+}
+
+/* Tabs content */
+.tabs-content {
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Tab pane */
+.tab-pane {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #343a40;
+    display: none; /* Only active tab pane is visible */
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+
+
+
+/* Media query for smaller screens */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%; /* Full width */
+        height: 4rem; /* Adjust height to become a top nav */
+        z-index: 1000;
+        overflow-y: hidden;
+        transition: height 0.3s ease;
+    }
+
+    .sidebar.expanded #sidebar-content #sidebar-title {
+        margin-left: 30px;
+    }
+
+    .sidebar.expanded {
+        width: 100%; /* we have to specify this because otherwise it will go back to the default of the full screen view */
+        height: 17rem; /* Expand height to show additional content */
+    }
+
+    #page-content {
+        margin-left: 0; /* No margin since sidebar is at the top */
+        margin-top: 4rem; /* Push content down to accommodate the sidebar */
+        transition: margin-top 0.3s ease;
+    }
+
+    .sidebar.expanded ~ #page-content {
+        margin-left: 0; /* we have to specify this because otherwise it will go back to the default of the full screen view */
+        margin-top: 18rem; /* Adjust margin for expanded height */
+    }
+
+    #nav-links {
+        flex-direction: row; /* Change links to horizontal layout */
+    }
+
+    #img-feedback {
+        display:none;
+    }
+
+    #feedback-form {
+        width: 200px;
+        height: 200px;
+    }
+
+    .card-graph {
+        margin-top: 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+

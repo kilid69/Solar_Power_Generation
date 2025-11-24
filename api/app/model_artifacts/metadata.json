@@ -1,0 +1,11 @@
+{
+  "model_name": "rf",
+  "model_version": "1",
+  "feature_columns": ["TIME_DIFF", "AMBIENT_TEMPERATURE", "MODULE_TEMPERATURE", "IRRADIATION"],
+  "training_date": "2025-11-20 14:07:29.914243",
+  "metrics": {
+    "r2_score": 0.8964,
+    "rmse": 1851.44,
+    "mae": 759.5
+  }
+}
